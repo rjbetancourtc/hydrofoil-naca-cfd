@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      meshSettings;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Celda base 0.10 m -> nivel n = 0.1/2^n m: 4=6.25 mm, 5=3.1 mm, 6=1.56 mm, 7=0.78 mm
+// Presets (scripts/run_navegacion.py --mesh coarse|medium|fine):
+//   coarse (4 5) / medium (5 6) / fine (6 7)
+meshName        medium;
+foilLevelMin    5;
+foilLevelMax    6;
+featureLevel    6;
+wakeLevel       4;
+farWakeLevel    3;
+nLayers         3;

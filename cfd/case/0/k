@@ -1,0 +1,17 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "include/flowConditions"
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform $turbulentKE;
+boundaryField
+{
+    farfield { type inletOutlet; inletValue uniform $turbulentKE; value uniform $turbulentKE; }
+    lid      { type zeroGradient; }
+    "foil.*" { type kqRWallFunction; value uniform $turbulentKE; }
+}

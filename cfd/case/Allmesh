@@ -1,0 +1,19 @@
+#!/bin/sh
+# Uso: ./Allmesh [-np N]   (requiere constant/geometry/foil.stl: lo crea scripts/prepare_geometry.py)
+cd ${0%/*} || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+NP=1
+[ "$1" = "-np" ] && NP=$2
+runApplication blockMesh
+runApplication surfaceFeatures
+if [ "$NP" -gt 1 ]
+then
+    foamDictionary system/decomposeParDict -entry numberOfSubdomains -set $NP
+    runApplication decomposePar -noFields
+    runParallel snappyHexMesh -overwrite
+    runApplication reconstructPar -constant
+    rm -rf processor*
+else
+    runApplication snappyHexMesh -overwrite
+fi
+runApplication checkMesh -allGeometry -allTopology

@@ -1,0 +1,22 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      forces;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Fuerzas globales sobre todo el foil (grupo foilGroup). Centro de momentos: borde de ataque del mástil.
+forces
+{
+    type            forces;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    log             yes;
+    patches         (foilGroup);
+    rho             rhoInf;
+    rhoInf          1000;       // agua, kg/m3 (p cinemática -> N)
+    CofR            (0.10 0 0);
+    pitchAxis       (0 1 0);
+}

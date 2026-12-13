@@ -1,0 +1,11 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      physicalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Agua dulce a ~15 C (viscosidad cinemática). Densidad solo en 'forces'.
+viscosityModel  constant;
+nu              [0 2 -1 0 0 0 0] 1.14e-06;

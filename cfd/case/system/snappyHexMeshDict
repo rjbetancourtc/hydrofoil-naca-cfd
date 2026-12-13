@@ -1,0 +1,86 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "meshSettings"
+
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    foil { type triSurfaceMesh; file "foil.stl"; }
+
+    // Caja de estela (aguas abajo = -X) y estela lejana
+    wake
+    {
+        type searchableBox;
+        min (-1.6 -0.75 -0.50);
+        max ( 0.45  0.75  0.30);
+    }
+    farWake
+    {
+        type searchableBox;
+        min (-2.6 -1.10 -0.90);
+        max ( 0.90  1.10  0.60);
+    }
+};
+
+castellatedMeshControls
+{
+    maxLocalCells       8000000;
+    maxGlobalCells      30000000;
+    minRefinementCells  10;
+    maxLoadUnbalance    0.10;
+    nCellsBetweenLevels 3;
+
+    features ( { file "foil.eMesh"; level $featureLevel; } );
+
+    refinementSurfaces
+    {
+        foil
+        {
+            level ($foilLevelMin $foilLevelMax);
+            patchInfo { type wall; inGroups (foilGroup); }
+        }
+    }
+
+    resolveFeatureAngle 20;
+
+    refinementRegions
+    {
+        wake    { mode inside; level $wakeLevel; }
+        farWake { mode inside; level $farWakeLevel; }
+    }
+
+    // Punto en el fluido, lejos del foil
+    insidePoint (1.2 1.0 -0.9);
+    allowFreeStandingZoneFaces false;
+}
+
+snapControls
+{
+    nSmoothPatch 3; tolerance 2.0; nSolveIter 100; nRelaxIter 5; nFeatureSnapIter 15;
+    implicitFeatureSnap false; explicitFeatureSnap true; multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes true;
+    layers { "foil.*" { nSurfaceLayers $nLayers; } }
+    expansionRatio 1.2; finalLayerThickness 0.5; minThickness 0.1;
+    nGrow 0; featureAngle 130; slipFeatureAngle 30; nRelaxIter 5;
+    nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedianAxisAngle 90;
+    nBufferCellsNoExtrude 0; nLayerIter 50;
+}
+
+meshQualityControls { #include "meshQualityDict" }
+
+writeFlags ( scalarLevels layerSets layerFields );
+mergeTolerance 1e-6;

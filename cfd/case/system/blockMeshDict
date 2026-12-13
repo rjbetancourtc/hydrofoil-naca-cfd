@@ -1,0 +1,39 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Dominio (m). Ejes: X avance del foil, Y envergadura (+Y = barlovento), Z arriba.
+// El agua entra desde +X (el foil avanza hacia +X). Tapa z=0.80 m = "lid" (pared de deslizamiento
+// que sustituye a la superficie libre: aproximación sin olas, ver README).
+// Celda base 0.10 m.
+convertToMeters 1;
+
+xmin -3.0; xmax 1.5;
+ymin -1.8; ymax 1.8;
+zmin -1.2; zmax 0.80;
+
+vertices
+(
+    ($xmin $ymin $zmin) ($xmax $ymin $zmin) ($xmax $ymax $zmin) ($xmin $ymax $zmin)
+    ($xmin $ymin $zmax) ($xmax $ymin $zmax) ($xmax $ymax $zmax) ($xmin $ymax $zmax)
+);
+
+blocks ( hex (0 1 2 3 4 5 6 7) (45 36 20) simpleGrading (1 1 1) );
+
+boundary
+(
+    farfield
+    {
+        type patch;
+        faces ( (0 3 2 1) (0 4 7 3) (1 2 6 5) (0 1 5 4) (3 7 6 2) );
+    }
+    lid
+    {
+        type patch;
+        faces ( (4 5 6 7) );
+    }
+);

@@ -1,0 +1,4 @@
+#!/bin/sh
+cd ${0%/*} || exit 1
+NP=${1:-4}
+python3 scripts/run_navegacion.py --mesh medium --np $NP --V 8 --heel 0 10 --leeway 0 2 4 6 --pitch 1.2

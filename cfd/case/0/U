@@ -1,0 +1,17 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "include/flowConditions"
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform $Uinf;
+boundaryField
+{
+    farfield { type freestreamVelocity; freestreamValue uniform $Uinf; }
+    lid      { type slip; }
+    "foil.*" { type noSlip; }
+}

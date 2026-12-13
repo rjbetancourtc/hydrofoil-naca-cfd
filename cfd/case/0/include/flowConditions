@@ -1,0 +1,12 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      flowConditions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Escrito por scripts/run_navegacion.py para cada caso (V, leeway). No editar a mano.
+Uinf            (-8 0 0);
+turbulentKE     0.0024;
+turbulentOmega  1.8;
