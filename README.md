@@ -50,13 +50,5 @@ cd cfd/case
 Design estimates, not a certified design: no free surface (slip lid at z = 0.80 m), no cavitation
 model, rigid geometry.
 
-## References
 
-[1] I. H. Abbott and A. E. von Doenhoff, *Theory of Wing Sections*. New York: Dover, 1959.
 
-[2] F. R. Menter, "Two-equation eddy-viscosity turbulence models for engineering applications,"
-*AIAA J.*, vol. 32, no. 8, pp. 1598–1605, 1994.
-
-## License
-
-Design files, drawings and reports: CC BY 4.0 (`LICENSE`). Case files and scripts: MIT (`LICENSE-CODE`).
