@@ -39,12 +39,6 @@ Data: `cfd/results/resultados_navegacion.csv`.
 **CAD:** in FreeCAD run `cad/crear_documento_freecad.FCMacro` (Macro ▸ Macros… ▸ Execute).
 It loads all STEP parts and saves `Hidrofoil.FCStd` in the same folder.
 
-**CFD:**
-```sh
-cd cfd/case
-./Allrun 8      # number of processors
-```
-
 ## Limitations
 
 Design estimates, not a certified design: no free surface (slip lid at z = 0.80 m), no cavitation
