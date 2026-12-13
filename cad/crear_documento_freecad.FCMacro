@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+# Macro de FreeCAD: abre las partes del hidrofoil (STEP, en mm) en un documento y lo guarda como Hidrofoil.FCStd
+# Uso: FreeCAD > Macro > Macros... > crear_documento_freecad > Ejecutar
+import os
+import FreeCAD as App
+import Part
+
+D = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()  # carpeta de este macro
+partes = [  # (archivo, nombre, color RGB 0-1)
+    ("ala", "Ala_NACA63A", (0.15, 0.45, 0.85)),
+    ("cola", "Cola", (0.20, 0.60, 0.90)),
+    ("fuselaje", "Fuselaje", (0.60, 0.62, 0.66)),
+    ("mastil", "Mastil", (0.30, 0.32, 0.36)),
+    ("placa_montaje", "Placa_montaje", (0.10, 0.10, 0.12)),
+]
+doc = App.newDocument("Hidrofoil")
+for arch, nombre, col in partes:
+    obj = doc.addObject("Part::Feature", nombre)
+    obj.Shape = Part.read(os.path.join(D, "parte_%s.step" % arch))
+    if App.GuiUp:
+        obj.ViewObject.ShapeColor = col
+completo = doc.addObject("Part::Feature", "Hidrofoil_completo")
+completo.Shape = Part.read(os.path.join(D, "hidrofoil_completo.step"))
+if App.GuiUp:
+    completo.ViewObject.Visibility = False
+doc.recompute()
+doc.saveAs(os.path.join(D, "Hidrofoil.FCStd"))
+App.Console.PrintMessage("Hidrofoil guardado en %s\n" % D)
+if App.GuiUp:
+    import FreeCADGui
+    FreeCADGui.SendMsgToActiveView("ViewFit")

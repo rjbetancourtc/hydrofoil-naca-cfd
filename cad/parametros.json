@@ -1,0 +1,98 @@
+{
+ "unidades_script": "m",
+ "unidades_archivos": "mm",
+ "parametros": {
+  "span": 0.9,
+  "c_center": 0.16,
+  "c_tip": 0.025,
+  "c_exp": 0.5,
+  "sweep_back": 0.2,
+  "sweep_exp": 1.6,
+  "droop": 0.05,
+  "droop_exp": 2.4,
+  "t_c_root": 0.1,
+  "t_c_tip": 0.07,
+  "incidence_deg": 1.5,
+  "washout_deg": -2.0,
+  "x_qc0": 0.06,
+  "n_sections": 21,
+  "fus_len": 0.82,
+  "fus_dia": 0.04,
+  "fus_x_nose": 0.3,
+  "st_span": 0.4,
+  "st_c_root": 0.1,
+  "st_c_tip": 0.015,
+  "st_x_qc": -0.44,
+  "st_sweep_back": 0.07,
+  "st_droop": 0.03,
+  "st_incidence_deg": -1.5,
+  "mast_height": 0.8,
+  "mast_x_le": 0.1,
+  "mast_t": 0.12,
+  "plate_len": 0.18,
+  "plate_wid": 0.08,
+  "plate_thk": 0.012
+ },
+ "verificacion": {
+  "ala_manta": {
+   "valido": true,
+   "solidos": 1,
+   "volumen_m3": 0.0010054,
+   "bbox_m": [
+    0.2741,
+    0.9,
+    0.0602
+   ]
+  },
+  "cola": {
+   "valido": true,
+   "solidos": 1,
+   "volumen_m3": 0.0001397,
+   "bbox_m": [
+    0.1097,
+    0.4,
+    0.0353
+   ]
+  },
+  "fuselaje": {
+   "valido": true,
+   "solidos": 1,
+   "volumen_m3": 0.0007102,
+   "bbox_m": [
+    0.82,
+    0.0401,
+    0.0401
+   ]
+  },
+  "mastil": {
+   "valido": true,
+   "solidos": 1,
+   "volumen_m3": 0.0005676,
+   "bbox_m": [
+    0.16,
+    0.0192,
+    0.8
+   ]
+  },
+  "placa_montaje": {
+   "valido": true,
+   "solidos": 1,
+   "volumen_m3": 0.0001728,
+   "bbox_m": [
+    0.18,
+    0.08,
+    0.012
+   ]
+  },
+  "completo": {
+   "valido": true,
+   "solidos": 1,
+   "volumen_m3": 0.0024869,
+   "bbox_m": [
+    0.8247,
+    0.9,
+    0.8606
+   ]
+  }
+ }
+}
